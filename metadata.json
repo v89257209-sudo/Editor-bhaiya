@@ -1,0 +1,6 @@
+{
+  "name": "VISION AI STUDIO",
+  "description": "Everything Made Easy. Creativity Without Limits. All-in-one video editing, photo editing, graphic design, 3D creation, animation, audio production, templates, and AI voice tools.",
+  "requestFramePermissions": ["microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

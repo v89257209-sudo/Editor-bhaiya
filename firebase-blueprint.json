@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, creative preferences, and credit balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "enum": ["free", "creator", "studio"] },
+        "credits": { "type": "integer", "description": "Available generation credits (non-negative)." },
+        "monthlyQuota": { "type": "integer", "description": "Monthly plan credit allocation." },
+        "preferredAspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:5", "4:3"] },
+        "preferredQuality": { "type": "string", "enum": ["standard", "hd", "ultra"] },
+        "emailNotifications": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "plan",
+        "credits",
+        "monthlyQuota",
+        "preferredAspectRatio",
+        "preferredQuality",
+        "emailNotifications",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudioProject": {
+      "title": "StudioProject",
+      "description": "Saved user creative project across any of the 8 studio sections.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "section": {
+          "type": "string",
+          "enum": ["video", "image", "audio", "editor", "animation", "social", "writing", "advanced"]
+        },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "maxLength": 4000 },
+        "content": { "type": "string", "maxLength": 25000 },
+        "style": { "type": "string", "maxLength": 80 },
+        "aspectRatio": { "type": "string", "maxLength": 16 },
+        "duration": { "type": "string", "maxLength": 24 },
+        "quality": { "type": "string", "maxLength": 24 },
+        "status": { "type": "string", "enum": ["draft", "saved", "completed"] },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "section",
+        "toolId",
+        "prompt",
+        "content",
+        "style",
+        "aspectRatio",
+        "duration",
+        "quality",
+        "status",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GenerationRecord": {
+      "title": "GenerationRecord",
+      "description": "Immutable generation history entry for auditing tool runs and credit usage.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toolName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "prompt": { "type": "string", "maxLength": 2000 },
+        "outputPreview": { "type": "string", "maxLength": 2000 },
+        "outputType": {
+          "type": "string",
+          "enum": ["text", "audio", "canvas", "storyboard", "slides", "subtitles", "plan"]
+        },
+        "creditsUsed": { "type": "integer" },
+        "status": { "type": "string", "enum": ["completed", "failed", "coming_soon"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "toolId",
+        "toolName",
+        "section",
+        "model",
+        "prompt",
+        "outputPreview",
+        "outputType",
+        "creditsUsed",
+        "status",
+        "createdAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Private user studio notification item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "kind": { "type": "string", "enum": ["info", "success", "warning", "plan"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "message", "kind", "read", "createdAt"]
+    },
+    "VoiceConsentRecord": {
+      "title": "VoiceConsentRecord",
+      "description": "Explicit user permission record for voice cloning studio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "voiceLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "consentStatement": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "agreed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "voiceLabel", "consentStatement", "agreed", "createdAt"]
+    },
+    "UserTemplate": {
+      "title": "UserTemplate",
+      "description": "User-created reusable video editing template supporting Private and Public sharing with authorized music track IDs only.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Video Editing", "Photo Editing", "Graphic Design", "Text & Typography", "Social Media Center"] },
+        "subcategory": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 400 },
+        "visibility": { "type": "string", "enum": ["private", "public"] },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+        "duration": { "type": "integer" },
+        "gradientFrom": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "gradientTo": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "accentColor": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "emojiSticker": { "type": "string", "maxLength": 16 },
+        "textTemplate": { "type": "string", "enum": ["none", "title_card", "lower_third", "cinema_sub", "neon_hook", "karaoke_bar"] },
+        "textAnimation": { "type": "string", "enum": ["none", "fade", "pop", "slide_up", "typewriter", "karaoke"] },
+        "transition": { "type": "string", "enum": ["none", "fade", "cross_dissolve", "slide_left", "zoom_in", "wipe", "flash_white"] },
+        "lut": { "type": "string", "enum": ["none", "teal_orange", "film_2383", "moody_violet", "golden_hour", "noir_contrast", "cyber_cobalt", "bleach_bypass"] },
+        "effectPreset": { "type": "string", "enum": ["clean", "cinematic", "glitch", "vhs", "glow", "grain"] },
+        "speedMode": { "type": "string", "enum": ["normal", "slowmo", "speed_ramp"] },
+        "speedFactor": { "type": "number" },
+        "slotCount": { "type": "integer" },
+        "trimStart": { "type": "number" },
+        "trimEnd": { "type": "number" },
+        "cropZoom": { "type": "number" },
+        "bpm": { "type": "integer" },
+        "beatSync": { "type": "boolean" },
+        "musicLanguage": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "assignedMusicId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "musicOffsetSec": { "type": "number" },
+        "musicLicensedConfirmed": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "usesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "creatorName",
+        "name",
+        "category",
+        "subcategory",
+        "description",
+        "visibility",
+        "aspectRatio",
+        "duration",
+        "gradientFrom",
+        "gradientTo",
+        "accentColor",
+        "headline",
+        "subtitle",
+        "emojiSticker",
+        "textTemplate",
+        "textAnimation",
+        "transition",
+        "lut",
+        "effectPreset",
+        "speedMode",
+        "speedFactor",
+        "slotCount",
+        "trimStart",
+        "trimEnd",
+        "cropZoom",
+        "bpm",
+        "beatSync",
+        "musicLanguage",
+        "assignedMusicId",
+        "musicOffsetSec",
+        "musicLicensedConfirmed",
+        "likesCount",
+        "usesCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TemplateLike": {
+      "title": "TemplateLike",
+      "description": "Per-user like marker for a public UserTemplate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private account profile, preferences, and credit balance owned by userId."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/StudioProject" },
+      "description": "Personal creative project library documents scoped by ownerId."
+    },
+    "/generations/{generationId}": {
+      "schema": { "$ref": "#/entities/GenerationRecord" },
+      "description": "User generation history entries scoped by ownerId."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Private notification feed items scoped by ownerId."
+    },
+    "/voiceConsents/{consentId}": {
+      "schema": { "$ref": "#/entities/VoiceConsentRecord" },
+      "description": "Explicit voice cloning permission records scoped by ownerId."
+    },
+    "/userTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/UserTemplate" },
+      "description": "User-created video templates with Private/Public visibility and authorized music track IDs."
+    },
+    "/userTemplates/{templateId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/TemplateLike" },
+      "description": "Per-user like records preventing duplicate likes on public templates."
+    }
+  }
+}
